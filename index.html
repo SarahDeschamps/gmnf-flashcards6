@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>GMNF Flash — Bac Pro</title>
+<meta name="theme-color" content="#0d1f12">
+<style>
+/* ── BASE ── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#0d1f12;color:#f3f4f6;font-family:'Segoe UI',system-ui,sans-serif;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer}
+button:active{opacity:.85}
+input{font-family:inherit}
+
+/* ── PAGES : une seule visible à la fois ── */
+.pg{display:none;min-height:100vh;animation:pgIn .3s ease}
+.pg.show{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════
+   PAGE 1 — CONNEXION
+══════════════════════════════ */
+#pg-login{
+  background:linear-gradient(160deg,#0d1f12 0%,#162a1a 100%);
+  padding:24px 16px 48px;
+}
+#pg-login.show{
+  display:flex;align-items:center;justify-content:center;
+}
+.login-box{width:100%;max-width:400px}
+.login-hero{text-align:center;margin-bottom:28px}
+.login-hero-icon{font-size:52px;display:block;margin-bottom:10px}
+.login-hero h1{font-size:26px;font-weight:700;color:#86efac;margin-bottom:6px}
+.login-hero p{font-size:13px;color:#6b7280;line-height:1.6}
+.login-form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 22px}
+.login-form label{display:block;font-size:13px;font-weight:600;color:#d1d5db;margin-bottom:8px}
+.login-form input{
+  width:100%;padding:13px 16px;border-radius:12px;
+  border:2px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.08);color:#fff;font-size:16px;
+}
+.login-form input:focus{outline:none;border-color:#4ade80}
+#login-err{font-size:12px;color:#fca5a5;font-weight:600;margin-top:6px;min-height:18px}
+#login-welcome{
+  margin-top:10px;padding:10px 14px;border-radius:10px;
+  background:rgba(134,239,172,.1);color:#86efac;
+  font-size:13px;line-height:1.5;display:none;
+}
+#btn-login{
+  margin-top:14px;width:100%;padding:14px;border-radius:12px;
+  border:none;background:linear-gradient(135deg,#16a34a,#15803d);
+  color:#fff;font-size:16px;font-weight:700;
+  box-shadow:0 4px 16px rgba(22,163,74,.3);
+  transition:filter .15s;
+}
+#btn-login:hover{filter:brightness(1.1)}
+.login-lb{margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:none}
+.login-lb h3{font-size:13px;font-weight:700;color:#fde68a;margin-bottom:10px}
+.login-lb-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+
+/* ══════════════════════════════
+   PAGE 2 — CHOIX DU MODE
+══════════════════════════════ */
+#pg-mode{background:linear-gradient(160deg,#0d1f12 0%,#162a1a 100%)}
+.mode-topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;
+  background:rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.mode-topbar-left{display:flex;align-items:center;gap:10px;flex:1}
+.mode-topbar h2{font-size:15px;font-weight:700;color:#86efac}
+.mode-topbar p{font-size:11px;color:#6b7280;margin-top:2px}
+.btn-back{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  color:#9ca3af;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:600;
+  flex-shrink:0;
+}
+.mode-body{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+.mode-intro{text-align:center;margin-bottom:28px}
+.mode-intro-icon{font-size:40px;margin-bottom:12px}
+.mode-intro h2{font-size:19px;font-weight:700;color:#f3f4f6;margin-bottom:8px}
+.mode-intro p{font-size:13px;color:#9ca3af;line-height:1.65}
+
+/* Les 2 cartes de mode */
+.mode-card{
+  display:block;width:100%;text-align:left;
+  background:rgba(255,255,255,.04);
+  border:2px solid rgba(255,255,255,.12);
+  border-radius:18px;padding:20px 18px;
+  margin-bottom:14px;color:inherit;
+  transition:transform .2s, border-color .2s, background .2s;
+}
+.mode-card:hover{border-color:#4ade80;background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.mode-card-header{display:flex;align-items:flex-start;gap:14px}
+.mode-card-icon{font-size:34px;flex-shrink:0;margin-top:2px}
+.mode-card-content{flex:1}
+.mode-card-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:3px}
+.mode-card-sub{font-size:13px;font-weight:600;color:#9ca3af;margin-bottom:10px}
+.mode-card-desc{font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:14px}
+.mode-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-amber{background:#fef9c3;color:#713f12}
+.mode-example{background:rgba(0,0,0,.2);border-radius:10px;padding:12px;margin-bottom:16px}
+.mode-example-label{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+.mode-example-q{font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);padding:8px 10px;border-radius:8px;margin-bottom:5px}
+.mode-example-arrow{font-size:11px;color:rgba(255,255,255,.3);text-align:center;padding:3px 0;font-weight:700}
+.mode-example-a{font-size:12px;padding:8px 10px;border-radius:8px;line-height:1.5}
+.btn-mode-pick{
+  width:100%;padding:12px;border-radius:10px;border:none;
+  font-size:15px;font-weight:700;font-family:inherit;
+}
+.mode-tip{
+  font-size:12px;color:#6b7280;line-height:1.65;text-align:center;
+  background:rgba(255,255,255,.03);padding:12px 16px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.06);margin-top:4px;
+}
+
+/* ══════════════════════════════
+   PAGE 3 — JEU
+══════════════════════════════ */
+#pg-game{background:linear-gradient(160deg,#0d1f12 0%,#162a1a 100%);padding-bottom:48px}
+
+/* Barre sticky du jeu */
+.game-bar{
+  background:rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  padding:10px 16px;
+  position:sticky;top:0;z-index:10;
+}
+.game-bar-inner{max-width:620px;margin:0 auto}
+.game-bar-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.game-logo{display:flex;align-items:center;gap:8px}
+.game-logo-title{font-size:15px;font-weight:700;color:#86efac}
+.game-logo-sub{font-size:10px;color:#4ade80;opacity:.75;margin-top:1px}
+.score-chips{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.score-chip{padding:6px 11px;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
+.score-chip:last-child{border-right:none}
+.score-chip-val{font-size:14px;font-weight:700}
+.score-chip-lbl{font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.07em}
+.game-bar-row2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.lvl-badge{font-size:11px;font-weight:700;padding:3px 11px;border-radius:20px;white-space:nowrap}
+.lvl-bar{flex:1;min-width:60px;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.lvl-bar-fill{height:100%;background:linear-gradient(90deg,#4ade80,#86efac);border-radius:3px;transition:width .5s}
+.lvl-next{font-size:10px;color:#6b7280}
+
+/* BOUTON CHANGER DE MODE */
+.btn-change-mode{
+  background:rgba(74,222,128,.12);
+  border:1.5px solid rgba(74,222,128,.3);
+  color:#4ade80;
+  padding:5px 12px;border-radius:9px;
+  font-size:12px;font-weight:700;
+  white-space:nowrap;
+}
+.btn-change-mode:hover{background:rgba(74,222,128,.22)}
+.btn-logout{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:#9ca3af;padding:5px 10px;border-radius:9px;font-size:11px;font-weight:600;
+}
+.game-tabs{display:flex}
+.game-tab{
+  background:transparent;border:none;border-bottom:2px solid transparent;
+  border-radius:0;color:#6b7280;padding:9px 14px;font-size:13px;font-weight:700;
+}
+.game-tab.on{color:#86efac;border-bottom-color:#4ade80}
+
+/* Corps du jeu */
+.game-body{max-width:560px;margin:0 auto;padding:14px 16px}
+.bloc-filter{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.bloc-chip{padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#d1d5db}
+.bloc-chip.on{background:#166534;color:#fff;border-color:#166534}
+.streak-notif{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;text-align:center;margin-bottom:12px;display:none}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card-ctr{font-size:13px;color:#9ca3af;font-weight:600}
+.card-bloc-tag{font-size:11px;font-weight:700;padding:2px 10px;border-radius:12px}
+
+/* La flashcard */
+.fcard{
+  background:#fff;border-radius:18px;
+  box-shadow:0 10px 36px rgba(0,0,0,.4);
+  padding:22px 20px 24px;
+  border:3px solid rgba(180,180,180,.25);
+  position:relative;overflow:hidden;
+  transition:border-color .2s, background .2s;
+}
+.fcard.correct{border-color:#22c55e;background:#f0fdf4}
+.fcard.wrong{border-color:#ef4444;background:#fff1f1}
+.fcard-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.badge-mot{background:#dcfce7;color:#166534}
+.badge-def{background:#fef9c3;color:#713f12}
+.fcard-qlbl{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:8px}
+.fcard-question{color:#111;margin-bottom:18px}
+.btn-reveal{
+  width:100%;padding:12px;border-radius:12px;border:none;
+  color:#fff;font-size:15px;font-weight:700;font-family:inherit;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.fcard-answer{border-top:2px solid #efefef;padding-top:14px;margin-top:4px;display:none}
+.fcard-albl{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:8px}
+.fcard-response{color:#111;line-height:1.55;margin-bottom:16px}
+.self-q{text-align:center;font-size:13px;color:#6b7280;font-weight:700;margin-bottom:10px}
+.ans-row{display:flex;gap:8px}
+.btn-no{flex:1;padding:11px 6px;border-radius:12px;border:2px solid #fca5a5;background:#fff8f8;color:#b91c1c;font-size:13px;font-weight:700;font-family:inherit}
+.btn-yes{flex:1;padding:11px 6px;border-radius:12px;border:none;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-size:13px;font-weight:700;font-family:inherit;box-shadow:0 3px 10px rgba(22,163,74,.3)}
+
+/* Stats + guide */
+.stats-row{display:flex;gap:8px;margin-top:14px}
+.stat-box{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 6px;text-align:center}
+.stat-val{font-size:20px;font-weight:700}
+.stat-lbl{font-size:11px;color:#6b7280;font-weight:600;margin-top:1px}
+.pts-guide{margin-top:12px;background:rgba(255,255,255,.04);border-radius:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.06)}
+.pts-guide-title{font-size:12px;font-weight:700;color:#86efac;margin-bottom:8px}
+.pts-guide-grid{display:grid;grid-template-columns:1fr auto;gap:5px 16px;font-size:12px}
+
+/* Barre de maîtrise dans le game-bar */
+.maitrise-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.maitrise-track{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.maitrise-fill{height:100%;background:linear-gradient(90deg,#4ade80,#86efac);border-radius:3px;transition:width .6s}
+.maitrise-lbl{font-size:10px;color:#86efac;font-weight:700;white-space:nowrap}
+
+/* Indicateur "À revoir" sur la carte */
+.review-indicator{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:20px;background:rgba(251,191,36,.15);
+  color:#fbbf24;border:1px solid rgba(251,191,36,.3);margin-bottom:8px}
+
+/* Stats maîtrise */
+.stats-row2{display:flex;gap:8px;margin-top:8px}
+
+/* Bouton reset */
+.btn-reset{width:100%;margin-top:10px;padding:11px;border-radius:12px;
+  border:1.5px solid rgba(251,113,133,.3);background:rgba(251,113,133,.05);
+  color:#fca5a5;font-size:13px;font-weight:700;font-family:inherit;transition:background .2s}
+.btn-reset:hover{background:rgba(251,113,133,.14)}
+
+/* Message "toutes cartes maîtrisées" */
+.all-known-msg{text-align:center;padding:40px 20px;
+  background:rgba(74,222,128,.06);border:1.5px solid rgba(74,222,128,.2);
+  border-radius:18px;margin-top:16px;display:none}
+.all-known-msg .trophy{font-size:52px;margin-bottom:14px}
+.all-known-msg h3{font-size:20px;font-weight:700;color:#86efac;margin-bottom:10px}
+.all-known-msg p{font-size:13px;color:#9ca3af;line-height:1.65;margin-bottom:20px}
+.btn-restart{padding:13px 28px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;
+  font-size:15px;font-weight:700;font-family:inherit;
+  box-shadow:0 4px 14px rgba(22,163,74,.35)}
+
+/* Classement */
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-bottom:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05)}
+.lb-row.me{background:rgba(134,239,172,.08);border-color:rgba(134,239,172,.25)}
+
+/* Glossaire */
+.gloss-section{margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.gloss-header{padding:10px 14px;font-size:13px;font-weight:700;color:#fff}
+.gloss-row{display:grid;grid-template-columns:160px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.03);align-items:start}
+
+/* ANIMATIONS */
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes confetti{0%{opacity:1;transform:translateY(0) scale(1.1) rotate(0)}100%{opacity:0;transform:translateY(-80px) scale(0) rotate(200deg)}}
+@keyframes lvlPop{0%,100%{opacity:0;transform:translateX(-50%) scale(.85)}15%,85%{opacity:1;transform:translateX(-50%) scale(1)}}
+.anim-shake{animation:shake .35s ease}
+.anim-pop{animation:pop .28s ease}
+.confetti-p{position:absolute;pointer-events:none;font-size:20px;animation:confetti 1s ease forwards}
+#lvl-up-banner{
+  position:fixed;top:38%;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;
+  font-size:18px;font-weight:700;padding:14px 28px;border-radius:16px;
+  z-index:999;white-space:nowrap;box-shadow:0 8px 30px rgba(245,158,11,.5);
+  display:none;animation:lvlPop 2.6s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<div id="lvl-up-banner"></div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — CONNEXION
+══════════════════════════════════════════ -->
+<div id="pg-login" class="pg show">
+  <div class="login-box">
+    <div class="login-hero">
+      <span class="login-hero-icon">🌿</span>
+      <h1>GMNF Flash</h1>
+      <p>Bac Pro · Gestion des Milieux Naturels et de la Faune<br>Blocs 5 à 10 · 60 termes</p>
+    </div>
+    <div class="login-form">
+      <label>Ton prénom ou ton pseudo</label>
+      <input type="text" id="inp-pseudo" placeholder="Ex : Alex, Lena, Écureuil42…" maxlength="20" autocomplete="off">
+      <div id="login-err"></div>
+      <div id="login-welcome"></div>
+      <button id="btn-login" onclick="doLogin()">C'est parti ! →</button>
+      <div class="login-lb" id="login-lb">
+        <h3>🏆 Classement sur cet appareil</h3>
+        <div id="login-lb-rows"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — CHOIX DU MODE
+══════════════════════════════════════════ -->
+<div id="pg-mode" class="pg">
+
+  <div class="mode-topbar">
+    <div class="mode-topbar-left">
+      <span style="font-size:24px">🌿</span>
+      <div>
+        <h2 id="mode-topbar-name" style="font-size:15px;font-weight:700;color:#86efac"></h2>
+        <div id="mode-topbar-lvl" style="font-size:11px;color:#6b7280;margin-top:2px"></div>
+      </div>
+    </div>
+    <button class="btn-back" onclick="allerConnexion()">← Changer de joueur</button>
+  </div>
+
+  <div class="mode-body">
+    <div class="mode-intro">
+      <div class="mode-intro-icon">🧠</div>
+      <h2>Comment veux-tu travailler aujourd'hui ?</h2>
+      <p>Chaque mode entraîne un type de mémoire différent.<br>Alterne les deux pour mieux mémoriser !</p>
+    </div>
+
+    <!-- MODE A : Mot → Définition -->
+    <button class="mode-card" id="btn-mode-mot" onclick="allerJeu('mot')">
+      <div class="mode-card-header">
+        <span class="mode-card-icon">📝</span>
+        <div class="mode-card-content">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="mode-card-title">Je vois le MOT</span>
+            <span class="mode-badge badge-green">Mémoire de définition</span>
+          </div>
+          <div class="mode-card-sub">→ Je dois trouver sa définition</div>
+          <div class="mode-card-desc">Le terme s'affiche. Tu l'expliques dans ta tête, puis tu révèles la réponse pour vérifier si tu avais bon.</div>
+          <div class="mode-example">
+            <div class="mode-example-label">Aperçu</div>
+            <div class="mode-example-q">Corridor biologique</div>
+            <div class="mode-example-arrow">↓ tu révèles</div>
+            <div class="mode-example-a" style="color:#4ade80;border:1px solid rgba(74,222,128,.3)">"Un chemin naturel qui relie deux zones de nature pour que les animaux puissent passer librement."</div>
+          </div>
+          <div class="btn-mode-pick" style="background:#4ade80;color:#166534;padding:11px;border-radius:10px;text-align:center;font-size:15px;font-weight:700">
+            Jouer dans ce mode →
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <!-- MODE B : Définition → Mot -->
+    <button class="mode-card" id="btn-mode-def" onclick="allerJeu('def')">
+      <div class="mode-card-header">
+        <span class="mode-card-icon">🔍</span>
+        <div class="mode-card-content">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="mode-card-title">Je vois la DÉFINITION</span>
+            <span class="mode-badge badge-amber">Mémoire des termes</span>
+          </div>
+          <div class="mode-card-sub">→ Je dois trouver le mot</div>
+          <div class="mode-card-desc">La définition s'affiche. Tu retrouves dans ta tête le terme correspondant, puis tu révèles la réponse.</div>
+          <div class="mode-example">
+            <div class="mode-example-label">Aperçu</div>
+            <div class="mode-example-q">Milieu naturel où les poissons se reproduisent en déposant leurs œufs dans des conditions favorables.</div>
+            <div class="mode-example-arrow">↓ tu révèles</div>
+            <div class="mode-example-a" style="color:#fbbf24;border:1px solid rgba(251,191,36,.3);font-size:16px;font-weight:700">Frayère</div>
+          </div>
+          <div class="btn-mode-pick" style="background:#fbbf24;color:#78350f;padding:11px;border-radius:10px;text-align:center;font-size:15px;font-weight:700">
+            Jouer dans ce mode →
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <div class="mode-tip">
+      💡 Une fois dans le jeu, tu peux changer de mode à tout moment en cliquant sur <strong style="color:#4ade80">🔄 Changer de mode</strong> en haut de l'écran.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — JEU
+══════════════════════════════════════════ -->
+<div id="pg-game" class="pg">
+
+  <div class="game-bar">
+    <div class="game-bar-inner">
+
+      <!-- Ligne 1 : logo + scores -->
+      <div class="game-bar-row1">
+        <div class="game-logo">
+          <span style="font-size:22px">🌿</span>
+          <div>
+            <div class="game-logo-title">GMNF Flash</div>
+            <div id="game-mode-label" class="game-logo-sub"></div>
+          </div>
+        </div>
+        <div class="score-chips">
+          <div class="score-chip">
+            <div id="sc-pts" class="score-chip-val" style="color:#86efac">0</div>
+            <div class="score-chip-lbl">points</div>
+          </div>
+          <div class="score-chip">
+            <div id="sc-serie" class="score-chip-val">0</div>
+            <div class="score-chip-lbl">série</div>
+          </div>
+          <div class="score-chip">
+            <div id="sc-acc" class="score-chip-val">—</div>
+            <div class="score-chip-lbl">réussite</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : niveau + boutons -->
+      <div class="game-bar-row2">
+        <span id="sc-lvl" class="lvl-badge"></span>
+        <div class="lvl-bar"><div id="sc-lvl-fill" class="lvl-bar-fill" style="width:0%"></div></div>
+        <span id="sc-lvl-next" class="lvl-next"></span>
+        <button class="btn-logout" onclick="allerConnexion()">👤 <span id="sc-player"></span></button>
+        <button class="btn-change-mode" onclick="allerMode()">🔄 Changer de mode</button>
+      </div>
+
+      <!-- Ligne 3 : progression maîtrise -->
+      <div class="maitrise-row">
+        <span style="font-size:10px;color:#6b7280;white-space:nowrap">Maîtrisées</span>
+        <div class="maitrise-track"><div id="sc-maitrise-fill" class="maitrise-fill" style="width:0%"></div></div>
+        <span id="sc-maitrise-lbl" class="maitrise-lbl">0 / 60</span>
+      </div>
+
+      <!-- Ligne 4 : onglets -->
+      <div class="game-tabs">
+        <button class="game-tab on" id="ot-jeu" onclick="showOnglet('jeu')">Jouer</button>
+        <button class="game-tab" id="ot-lb" onclick="showOnglet('lb')">Classement</button>
+        <button class="game-tab" id="ot-glossaire" onclick="showOnglet('glossaire')">Glossaire</button>
+      </div>
+    </div>
+  </div><!-- fin game-bar -->
+
+  <div class="game-body">
+
+    <!-- ONGLET : JEU -->
+    <div id="onglet-jeu">
+      <div class="bloc-filter" id="bloc-filter"></div>
+      <div class="streak-notif" id="streak-notif"></div>
+      <div class="card-meta" id="card-meta">
+        <span class="card-ctr" id="card-ctr">Carte 1/60</span>
+        <span class="card-bloc-tag" id="card-bloc-tag"></span>
+      </div>
+
+      <div class="fcard" id="fcard">
+        <!-- Indicateur à revoir -->
+        <div id="review-indicator" class="review-indicator" style="display:none">🔁 À revoir</div>
+        <!-- Badge mode -->
+        <span class="fcard-badge" id="fcard-badge"></span>
+        <!-- Question -->
+        <div class="fcard-qlbl" id="fcard-qlbl"></div>
+        <div class="fcard-question" id="fcard-question"></div>
+        <!-- Bouton révéler -->
+        <button class="btn-reveal" id="btn-reveal" onclick="reveler()">👁️ Voir la réponse</button>
+        <!-- Réponse -->
+        <div class="fcard-answer" id="fcard-answer">
+          <div class="fcard-albl" id="fcard-albl"></div>
+          <div class="fcard-response" id="fcard-response"></div>
+          <div class="self-q">Tu le savais ?</div>
+          <div class="ans-row">
+            <button class="btn-no" onclick="repondre(false)">😬 Non / pas sûr</button>
+            <button class="btn-yes" id="btn-oui" onclick="repondre(true)">✅ Oui !</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><div id="st-bon" class="stat-val" style="color:#86efac">0</div><div class="stat-lbl">✅ bonnes</div></div>
+        <div class="stat-box"><div id="st-mauvais" class="stat-val" style="color:#fca5a5">0</div><div class="stat-lbl">❌ à revoir</div></div>
+        <div class="stat-box"><div id="st-best" class="stat-val" style="color:#fde68a">0</div><div class="stat-lbl">🏆 meill. série</div></div>
+      </div>
+
+      <div class="pts-guide">
+        <div class="pts-guide-title">Système de points</div>
+        <div class="pts-guide-grid">
+          <span style="color:#d1d5db">Bonne réponse</span><span style="color:#86efac;font-weight:700;text-align:right">+10 pts</span>
+          <span style="color:#d1d5db">Série x2</span><span style="color:#86efac;font-weight:700;text-align:right">+20 pts</span>
+          <span style="color:#d1d5db">Série x3</span><span style="color:#86efac;font-weight:700;text-align:right">+25 pts</span>
+          <span style="color:#d1d5db">Série x5+</span><span style="color:#86efac;font-weight:700;text-align:right">+35 pts</span>
+        </div>
+      </div>
+
+      <!-- Stats de mémorisation -->
+      <div class="stats-row2">
+        <div class="stat-box"><div id="st-connues" class="stat-val" style="color:#4ade80">0</div><div class="stat-lbl">🧠 maîtrisées</div></div>
+        <div class="stat-box"><div id="st-arevoir" class="stat-val" style="color:#fbbf24">0</div><div class="stat-lbl">🔁 à revoir</div></div>
+        <div class="stat-box"><div id="st-restantes" class="stat-val" style="color:#9ca3af">60</div><div class="stat-lbl">📚 restantes</div></div>
+      </div>
+
+      <button class="btn-reset" onclick="confirmerReinit()">🔄 Réinitialiser ma progression</button>
+
+      <!-- Message "toutes cartes maîtrisées" -->
+      <div id="all-known-msg" class="all-known-msg">
+        <div class="trophy">🏆</div>
+        <h3>Toutes les cartes maîtrisées !</h3>
+        <p>Félicitations, tu connais tous les termes de cette sélection.<br>Tu peux réinitialiser pour recommencer une révision complète.</p>
+        <button class="btn-restart" onclick="confirmerReinit()">🔄 Recommencer depuis le début</button>
+      </div>
+
+    </div><!-- fin onglet-jeu -->
+
+    <!-- ONGLET : CLASSEMENT -->
+    <div id="onglet-lb" style="display:none">
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:6px">🏆 Classement</h2>
+      <p style="font-size:13px;color:#6b7280;margin-bottom:16px">Scores de tous les joueurs sur cet appareil</p>
+      <div id="lb-contenu"></div>
+      <p style="font-size:12px;color:#6b7280;background:rgba(255,255,255,.03);padding:12px;border-radius:10px;line-height:1.6;margin-top:14px">
+        Chaque élève conserve ses points d'une session à l'autre sur son propre téléphone.
+      </p>
+    </div>
+
+    <!-- ONGLET : GLOSSAIRE -->
+    <div id="onglet-glossaire" style="display:none"></div>
+
+  </div><!-- fin game-body -->
+</div><!-- fin pg-game -->
+
+<script>
+// ══════════════════════════════════════
+// DONNÉES
+// ══════════════════════════════════════
+const BLOCS = {
+  5:  {l:"Bloc 5",  t:"Choisir comment gérer la nature", e:"🧭", c:"#166534", bg:"#dcfce7"},
+  6:  {l:"Bloc 6",  t:"Organiser un chantier",           e:"🪚", c:"#1e3a8a", bg:"#dbeafe"},
+  7:  {l:"Bloc 7",  t:"Ouvrir les milieux",              e:"🌾", c:"#78350f", bg:"#fef3c7"},
+  8:  {l:"Bloc 8",  t:"Aménager la nature",              e:"🦫", c:"#4c1d95", bg:"#ede9fe"},
+  9:  {l:"Bloc 9",  t:"Gérer les animaux",               e:"🦌", c:"#134e4a", bg:"#ccfbf1"},
+  10: {l:"Bloc 10", t:"Enjeux pro particuliers",         e:"🌍", c:"#7f1d1d", bg:"#fee2e2"},
+};
+const CARDS = [
+  {id:1, b:5,  m:"Génie écologique",                          d:"Utiliser des techniques qui s'appuient sur les processus naturels pour restaurer ou améliorer des milieux naturels dégradés (zones humides, sols, rivières, habitats d'espèces)."},
+  {id:2, b:5,  m:"Biodiversité",                              d:"Toute la variété du vivant : les insectes, les oiseaux, les plantes, les champignons… Plus il y en a, plus la nature est en bonne santé."},
+  {id:3, b:5,  m:"Écosystème",                               d:"Un « quartier » de la nature où les plantes, les animaux et le sol vivent ensemble et dépendent les uns des autres. Ex : une forêt, une mare, un champ."},
+  {id:4, b:5,  m:"Trame verte et bleue",                     d:"Réseau de milieux naturels (haies, forêts, rivières…) qui permet aux espèces de circuler, de se reproduire et de se nourrir, en limitant les effets des obstacles comme les routes ou les villes."},
+  {id:5, b:5,  m:"Espèce invasive",                          d:"Espèce introduite par l'homme hors de son milieu d'origine, qui se développe rapidement et perturbe les écosystèmes en concurrençant les espèces locales. Exemple : Jussie, Ragondin."},
+  {id:6, b:5,  m:"Espèce endémique",                         d:"Espèce présente uniquement dans une région donnée ; elle est particulièrement vulnérable si son habitat est dégradé ou détruit."},
+  {id:7, b:5,  m:"Plan de gestion",                          d:"Le programme de travail d'un espace naturel sur plusieurs années : ce qu'on va faire, quand, et pourquoi."},
+  {id:8, b:5,  m:"Diagnostic écologique",                    d:"L'étude d'un milieu pour identifier les espèces présentes, le fonctionnement de l'écosystème et les éventuelles perturbations."},
+  {id:9, b:5,  m:"Corridor biologique",                      d:"Un « chemin » naturel (haie, bande herbeuse) qui relie deux zones de nature pour que les animaux puissent passer librement."},
+  {id:10,b:5,  m:"Réservoir de biodiversité",                d:"Milieu naturel riche en espèces, où elles peuvent vivre, se reproduire et se maintenir durablement."},
+  {id:11,b:5,  m:"Biocénose",                                d:"Tout ce qui vit dans un même endroit : plantes, animaux, insectes, champignons, microbes. La « communauté vivante » d'un milieu."},
+  {id:12,b:5,  m:"Biotope",                                  d:"Ensemble des conditions physiques et chimiques d'un milieu (sol, eau, lumière, température…) où vivent les êtres vivants."},
+  {id:13,b:6,  m:"PPSPS",                                    d:"Plan Particulier de Sécurité et de Protection de la Santé. Document de sécurité d'un chantier qui liste tous les dangers (chute d'arbre, bruit, coupures) et comment les éviter."},
+  {id:14,b:6,  m:"EPI",                                      d:"Équipement de Protection Individuelle : casque, gants, lunettes, bottes de sécurité. Obligatoire sur un chantier forestier."},
+  {id:15,b:6,  m:"Document Unique d'Évaluation des Risques (DUER)", d:"Document obligatoire où l'entreprise identifie les risques du travail et prévoit des mesures pour les réduire."},
+  {id:16,b:6,  m:"Balisage de chantier",                     d:"Mettre des rubans, des cônes et des panneaux autour d'une zone de travail pour empêcher les gens d'entrer dans une zone dangereuse."},
+  {id:17,b:6,  m:"Devis",                                    d:"Le document qui chiffre combien va coûter un chantier : les matériaux, les machines et les heures de travail."},
+  {id:18,b:6,  m:"Gyrobroyeur",                              d:"Une grosse machine sur tracteur qui broie les herbes hautes, les buissons et les petits arbres. Très utilisée pour entretenir les talus."},
+  {id:19,b:6,  m:"Tronçonneuse",                             d:"L'outil à chaîne motorisée pour couper les arbres. Très puissante et dangereuse : une formation obligatoire est nécessaire."},
+  {id:20,b:6,  m:"Débroussailleuse",                         d:"La machine à fil ou à lame qui coupe les herbes et les ronces là où un tracteur ne peut pas passer."},
+  {id:21,b:6,  m:"Appel d'offres",                           d:"Procédure réglementée par laquelle une collectivité met en concurrence des entreprises pour choisir celle qui réalisera un projet, selon plusieurs critères (prix, technique, environnement…)."},
+  {id:22,b:7,  m:"Défrichage",                               d:"Couper tous les arbres et buissons d'un terrain pour l'ouvrir à la lumière (pour en faire une prairie ou un espace naturel ouvert)."},
+  {id:23,b:7,  m:"Élagage",                                  d:"Tailler les branches d'un arbre pour qu'il reste en bonne santé et soit moins dangereux."},
+  {id:24,b:7,  m:"Fauchage",                                 d:"Couper l'herbe et les plantes basses avec une faucheuse. Si on le fait tard en été, les insectes et les oiseaux ont eu le temps de se reproduire."},
+  {id:25,b:7,  m:"Abattage raisonné",                        d:"Couper des arbres de manière réfléchie, en tenant compte de la sécurité, de l'état des arbres et des objectifs de gestion du milieu."},
+  {id:26,b:7,  m:"Taillis",                                  d:"Une forêt où les arbres sont coupés au ras du sol et repartent tout seuls en petites tiges."},
+  {id:27,b:7,  m:"Lande",                                    d:"Un milieu ouvert couvert de bruyères, genêts et ajoncs, sur des sols pauvres. On en trouve en Bretagne ou en montagne. C'est un habitat protégé."},
+  {id:28,b:7,  m:"Débroussaillage sélectif",                 d:"Enlever uniquement certaines végétations ciblées pour favoriser les espèces d'intérêt, limiter les risques (incendie, fermeture du milieu) ou restaurer un habitat."},
+  {id:29,b:7,  m:"Haie champêtre",                           d:"Formation végétale linéaire composée d'arbres et d'arbustes locaux qui joue un rôle écologique (abri pour la faune, continuité d'habitats) et agronomique (brise-vent, limitation de l'érosion)."},
+  {id:30,b:7,  m:"Recépage",                                 d:"Couper un arbuste ou un arbre au ras du sol pour qu'il reparte avec de nouvelles tiges bien vigoureuses."},
+  {id:31,b:8,  m:"Frayère",                                  d:"Milieu naturel ou aménagé où les poissons se reproduisent en déposant leurs œufs dans des conditions favorables (substrat, oxygénation, protection)."},
+  {id:32,b:8,  m:"Nichoir",                                  d:"Boîte en bois dans un arbre pour remplacer les cavités naturelles et offrir aux oiseaux ou aux chauves-souris un endroit pour nicher."},
+  {id:33,b:8,  m:"Passe à poissons",                         d:"Dispositif sur un barrage pour permettre aux poissons migrateurs (comme le saumon) de remonter la rivière malgré l'obstacle."},
+  {id:34,b:8,  m:"Zone humide",                              d:"Milieu où l'eau est présente de façon permanente ou temporaire (marais, tourbières, prairies humides), avec une biodiversité élevée et un rôle important dans la régulation et la qualité de l'eau."},
+  {id:35,b:8,  m:"Ripisylve",                                d:"Végétation des bords de rivière qui protège les berges, filtre l'eau et fournit des habitats à de nombreuses espèces."},
+  {id:36,b:8,  m:"Reconnexion écologique",                   d:"Restaurer des continuités entre des habitats fragmentés afin de permettre la circulation des espèces et le maintien des échanges biologiques."},
+  {id:37,b:8,  m:"Mare",                                     d:"Petite étendue d'eau peu profonde. Habitat clé pour les grenouilles, tritons et libellules."},
+  {id:38,b:8,  m:"Géotextile",                               d:"Tissu technique posé sur le sol ou les berges pour limiter l'érosion et stabiliser le terrain."},
+  {id:39,b:8,  m:"Fascinage",                                d:"Technique de stabilisation des berges utilisant des fagots de branches vivantes qui peuvent repousser et consolider le sol."},
+  {id:40,b:8,  m:"Trame verte urbaine",                      d:"Ensemble d'espaces végétalisés en ville (parcs, jardins, haies, toitures végétales…) formant un réseau de continuités écologiques qui permet la circulation des espèces et le maintien de la biodiversité."},
+  {id:41,b:9,  m:"Comptage faunistique",                     d:"Méthode pour estimer le nombre d'animaux présents dans un milieu à partir d'observations et d'indices de présence."},
+  {id:42,b:9,  m:"CMR (Capture Marquage Recapture)",         d:"Méthode qui consiste à capturer des individus, les marquer, les relâcher, puis effectuer une ou plusieurs recaptures pour estimer la taille d'une population."},
+  {id:43,b:9,  m:"Empoissonnement",                         d:"Action de remettre des poissons dans une rivière ou un plan d'eau pour maintenir ou renforcer une population."},
+  {id:44,b:9,  m:"Régulation des populations",               d:"Contrôler le nombre d'animaux (sangliers, ragondins…) quand ils sont trop nombreux et causent des dégâts à la nature ou aux cultures."},
+  {id:45,b:9,  m:"Piégeage",                                 d:"Méthode de capture d'animaux vivants à l'aide de cages ou pièges, utilisée pour le suivi, la régulation ou la gestion des populations."},
+  {id:46,b:9,  m:"Réintroduction d'espèces",                 d:"Relâcher des animaux d'une espèce qui avait disparu d'un endroit pour la faire revenir. Ex : le loup en France, le lynx, le vautour moine."},
+  {id:47,b:9,  m:"IPA (Indice Ponctuel d'Abondance)",        d:"Méthode de comptage des oiseaux où l'observateur s'arrête à des points fixes pendant un temps donné pour noter les espèces vues ou entendues."},
+  {id:48,b:9,  m:"Plan de chasse",                           d:"Quota annuel de gibier (cerfs, sangliers…) qu'on a le droit de chasser sur un territoire, fixé par le préfet pour équilibrer les populations."},
+  {id:49,b:9,  m:"Espèce protégée",                          d:"Espèce qu'on n'a pas le droit de tuer, capturer ou déranger, et dont l'habitat est protégé par la loi. Ex : la loutre, la cigogne, les orchidées."},
+  {id:50,b:9,  m:"Fédération de chasse / pêche",             d:"Organisme du département qui organise la chasse ou la pêche, délivre les permis et finance des actions pour gérer les populations animales."},
+  {id:51,b:10, m:"Éco-pâturage",                             d:"Utiliser des moutons, chèvres ou poneys pour entretenir des espaces verts à la place des tondeuses. Moins de bruit, moins de pollution, plus naturel."},
+  {id:52,b:10, m:"Ambassadeur nature",                       d:"Professionnel qui sensibilise différents publics à la biodiversité et aux milieux naturels à travers des actions de découverte, d'animation et de valorisation des sites."},
+  {id:53,b:10, m:"Animation nature",                         d:"Organiser des sorties, des ateliers ou des visites pour faire découvrir la nature à des groupes : enfants, touristes, habitants."},
+  {id:54,b:10, m:"Écotourisme",                              d:"Tourisme en milieu naturel qui cherche à sensibiliser les visiteurs à sa protection en respectant les milieux."},
+  {id:55,b:10, m:"Natura 2000",                              d:"Réseau de sites en Europe protégés pour conserver la biodiversité, avec des règles adaptées aux activités humaines."},
+  {id:56,b:10, m:"OFB (Office Français de la Biodiversité)", d:"La police et le gestionnaire de la nature en France. Ses agents contrôlent, surveillent et protègent les milieux naturels."},
+  {id:57,b:10, m:"Collectivité territoriale",                d:"Une mairie, un département ou une région. Beaucoup de techniciens GMNF travaillent pour ces structures pour gérer les espaces naturels publics."},
+  {id:58,b:10, m:"PNR (Parc Naturel Régional)",              d:"Territoire rural protégé où l'on cherche à préserver la nature tout en maintenant les activités humaines."},
+  {id:59,b:10, m:"Réserve naturelle",                        d:"Espace protégé par l'État ou les collectivités, destiné à préserver des milieux naturels et des espèces, avec des activités humaines strictement réglementées."},
+  {id:60,b:10, m:"CS (Certificat de Spécialisation)",        d:"Formation d'un an après le bac pro GMNF pour se spécialiser : tronçonnage, génie écologique mécanisé, élagage… Pour avoir de meilleures missions."},
+];
+const NIVEAUX = [
+  {min:0,   l:"🌱 Graine",      c:"#78716c", bg:"rgba(120,113,108,.2)"},
+  {min:50,  l:"🌿 Pousse",      c:"#4ade80", bg:"rgba(74,222,128,.15)"},
+  {min:150, l:"🍃 Apprenti",    c:"#22c55e", bg:"rgba(34,197,94,.15)"},
+  {min:300, l:"🌳 Naturaliste", c:"#16a34a", bg:"rgba(22,163,74,.15)"},
+  {min:500, l:"🦅 Technicien",  c:"#38bdf8", bg:"rgba(56,189,248,.15)"},
+  {min:800, l:"🏆 Expert GMNF", c:"#fbbf24", bg:"rgba(251,191,36,.15)"},
+];
+const MEDAILLES = ["🥇","🥈","🥉"];
+const CONF_EMOJIS = ["✨","💚","⭐","🌿","🍃","🌟","💫","🎯"];
+
+// ══════════════════════════════════════
+// UTILITAIRES
+// ══════════════════════════════════════
+function getNiveau(p){let n=NIVEAUX[0];for(const x of NIVEAUX)if(p>=x.min)n=x;return n;}
+function getProchainniveau(p){return NIVEAUX.find(n=>n.min>p)||null;}
+function melanger(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+// ══════════════════════════════════════
+// STOCKAGE
+// ══════════════════════════════════════
+const CLE = "gmnf_v3_";
+function tousLesScores(){try{return JSON.parse(localStorage.getItem(CLE)||"{}");}catch{return{};}}
+function sauverTous(d){try{localStorage.setItem(CLE,JSON.stringify(d));}catch{}}
+function chargerJoueur(n){return tousLesScores()[n]||null;}
+function sauverJoueur(n,d){const t=tousLesScores();t[n]={...(t[n]||{}),...d};sauverTous(t);}
+
+// ══════════════════════════════════════
+// ÉTAT GLOBAL
+// ══════════════════════════════════════
+let pseudo="", mode="mot", filtreBloc="all";
+let paquet=[], idxCarte=0, revelee=false;
+let pts=0, serie=0, meilSerie=0, nbBon=0, nbTotal=0, niveauActuel="";
+let connuesIds=new Set(), aRevoirIds=new Set(), cartesSinceInsert=0;
+
+// ══════════════════════════════════════
+// NAVIGATION ENTRE PAGES
+// ══════════════════════════════════════
+function afficherPage(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('show'));
+  const cible = document.getElementById('pg-'+id);
+  cible.classList.add('show');
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════
+// PAGE 1 — CONNEXION
+// ══════════════════════════════════════
+(function initConnexion(){
+  const inp = document.getElementById('inp-pseudo');
+  inp.addEventListener('input', function(){
+    document.getElementById('login-err').textContent='';
+    const n = this.value.trim();
+    const s = chargerJoueur(n);
+    const w = document.getElementById('login-welcome');
+    const btn = document.getElementById('btn-login');
+    if(n && s){
+      const nv = getNiveau(s.pts);
+      w.innerHTML = `👋 Bon retour <strong>${n}</strong> ! Tu as déjà <strong>${s.pts} pts</strong> · ${nv.l}`;
+      w.style.display='block';
+      btn.textContent='▶ Reprendre ma partie →';
+    } else {
+      w.style.display='none';
+      btn.textContent="C'est parti ! →";
+    }
+  });
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+  afficherClassementMini();
+})();
+
+function afficherClassementMini(){
+  const scores = Object.entries(tousLesScores()).sort((a,b)=>b[1].pts-a[1].pts).slice(0,5);
+  const lb = document.getElementById('login-lb');
+  if(!scores.length){lb.style.display='none';return;}
+  lb.style.display='block';
+  document.getElementById('login-lb-rows').innerHTML = scores.map(([n,s],i)=>`
+    <div class="login-lb-row">
+      <span style="font-size:15px;width:22px">${MEDAILLES[i]||'#'+(i+1)}</span>
+      <span style="flex:1;font-size:13px;font-weight:600;color:#f3f4f6">${n}</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:${getNiveau(s.pts).bg};color:${getNiveau(s.pts).c}">${getNiveau(s.pts).l}</span>
+      <span style="font-size:13px;font-weight:700;color:#86efac">${s.pts} pts</span>
+    </div>`).join('');
+}
+
+function doLogin(){
+  const n = document.getElementById('inp-pseudo').value.trim();
+  const errEl = document.getElementById('login-err');
+  if(!n){errEl.textContent='Entre ton prénom ou pseudo !';return;}
+  if(n.length>20){errEl.textContent='20 caractères max.';return;}
+  pseudo = n;
+  const s = chargerJoueur(n);
+  if(s){
+    pts=s.pts; meilSerie=s.best||0; nbBon=s.good||0; nbTotal=s.total||0;
+    connuesIds=new Set(s.known||[]); aRevoirIds=new Set(s.toReview||[]);
+  } else {
+    pts=0; meilSerie=0; nbBon=0; nbTotal=0;
+    connuesIds=new Set(); aRevoirIds=new Set();
+  }
+  serie=0;
+  niveauActuel = getNiveau(pts).l;
+  document.getElementById('mode-topbar-name').textContent = `Bonjour, ${pseudo} !`;
+  const nv = getNiveau(pts);
+  document.getElementById('mode-topbar-lvl').textContent = `${nv.l} · ${pts} pts`;
+  afficherPage('mode');
+}
+
+function allerConnexion(){
+  pseudo="";pts=0;serie=0;meilSerie=0;nbBon=0;nbTotal=0;
+  connuesIds=new Set(); aRevoirIds=new Set();
+  document.getElementById('inp-pseudo').value='';
+  document.getElementById('login-welcome').style.display='none';
+  document.getElementById('btn-login').textContent="C'est parti ! →";
+  afficherClassementMini();
+  afficherPage('login');
+}
+
+// ══════════════════════════════════════
+// PAGE 2 — CHOIX DU MODE
+// ══════════════════════════════════════
+function allerMode(){
+  // Mise à jour topbar mode avec les pts actuels
+  const nv = getNiveau(pts);
+  document.getElementById('mode-topbar-name').textContent = `Bonjour, ${pseudo} !`;
+  document.getElementById('mode-topbar-lvl').textContent = `${nv.l} · ${pts} pts`;
+  afficherPage('mode');
+}
+
+// ── Sauvegarde complète (pts + mémorisation) ──
+function sauvegarder(){
+  sauverJoueur(pseudo,{
+    pts, best:meilSerie, good:nbBon, total:nbTotal,
+    known:Array.from(connuesIds),
+    toReview:Array.from(aRevoirIds)
+  });
+}
+
+// ── Construction du paquet selon l'état de mémorisation ──
+// Les cartes "à revoir" passent en premier, les connues sont exclues
+function construirePaquet(toutesLesCartes){
+  const nonConnues = toutesLesCartes.filter(c=>!connuesIds.has(c.id));
+  const arevoir  = nonConnues.filter(c=>aRevoirIds.has(c.id));
+  const autres   = nonConnues.filter(c=>!aRevoirIds.has(c.id));
+  return [...melanger(arevoir), ...melanger(autres)];
+}
+
+function afficherMessageToutConnues(){
+  document.getElementById('fcard').style.display='none';
+  document.getElementById('card-meta').style.display='none';
+  document.getElementById('streak-notif').style.display='none';
+  document.getElementById('all-known-msg').style.display='block';
+}
+
+function confirmerReinit(){
+  if(!confirm(`Réinitialiser toute la progression de ${pseudo} ?\nToutes les cartes vont revenir dans le jeu.`)) return;
+  connuesIds=new Set(); aRevoirIds=new Set();
+  sauvegarder();
+  // Remettre l'interface en état de jeu
+  document.getElementById('all-known-msg').style.display='none';
+  document.getElementById('card-meta').style.display='';
+  document.getElementById('fcard').style.display='block';
+  filtreBloc="all";
+  construireFiltreBloc();
+  paquet=construirePaquet(CARDS);
+  idxCarte=0; cartesSinceInsert=0; revelee=false; serie=0;
+  afficherCarte();
+  mettreAJourEntete();
+}
+
+function allerJeu(modeChoisi){
+  mode = modeChoisi;
+  filtreBloc = "all";
+  construireFiltreBloc();
+  construireGlossaire();
+  const p = construirePaquet(CARDS);
+  idxCarte=0; cartesSinceInsert=0; revelee=false; serie=0;
+  mettreAJourEntete();
+  showOnglet('jeu');
+  afficherPage('game');
+  document.getElementById('all-known-msg').style.display='none';
+  document.getElementById('card-meta').style.display='';
+  document.getElementById('fcard').style.display='block';
+  if(p.length===0){ afficherMessageToutConnues(); return; }
+  paquet=p;
+  afficherCarte();
+}
+
+// ══════════════════════════════════════
+// PAGE 3 — JEU
+// ══════════════════════════════════════
+function construireFiltreBloc(){
+  const f = document.getElementById('bloc-filter');
+  const nonConnues = CARDS.filter(c=>!connuesIds.has(c.id));
+  f.innerHTML = `<button class="bloc-chip on" onclick="setBloc('all',this)">Tous (${nonConnues.length})</button>`;
+  Object.entries(BLOCS).forEach(([n,b])=>{
+    const count = nonConnues.filter(c=>c.b===+n).length;
+    const btn = document.createElement('button');
+    btn.className = 'bloc-chip';
+    btn.textContent = `${b.e} ${b.l} (${count})`;
+    btn.onclick = function(){ setBloc(n, this); };
+    f.appendChild(btn);
+  });
+}
+
+function setBloc(b, btn){
+  filtreBloc = b;
+  document.querySelectorAll('.bloc-chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  const toutesLesCartes = b==="all" ? CARDS : CARDS.filter(c=>c.b===+b);
+  const p = construirePaquet(toutesLesCartes);
+  document.getElementById('all-known-msg').style.display='none';
+  document.getElementById('card-meta').style.display='';
+  document.getElementById('fcard').style.display='block';
+  if(p.length===0){ afficherMessageToutConnues(); return; }
+  paquet=p; idxCarte=0; cartesSinceInsert=0; revelee=false;
+  afficherCarte();
+}
+
+function afficherCarte(){
+  const c = paquet[idxCarte];
+  const bl = BLOCS[c.b];
+  // Compteur
+  document.getElementById('card-ctr').textContent = `Carte ${idxCarte+1} / ${paquet.length}`;
+  // Tag bloc
+  const tag = document.getElementById('card-bloc-tag');
+  tag.textContent = `${bl.e} ${bl.l}`;
+  tag.style.background = bl.bg;
+  tag.style.color = bl.c;
+  // Indicateur "à revoir"
+  document.getElementById('review-indicator').style.display = aRevoirIds.has(c.id) ? 'inline-flex' : 'none';
+  // Carte
+  const fcard = document.getElementById('fcard');
+  fcard.className = 'fcard';
+  fcard.style.animation = 'none';
+  void fcard.offsetWidth; // reflow
+  fcard.style.animation = 'pgIn .25s ease';
+  fcard.style.borderColor = 'rgba(180,180,180,.25)';
+  fcard.style.background = '#fff';
+  // Badge + contenu selon le mode
+  const badge = document.getElementById('fcard-badge');
+  const qlbl = document.getElementById('fcard-qlbl');
+  const question = document.getElementById('fcard-question');
+  const albl = document.getElementById('fcard-albl');
+  const reponse = document.getElementById('fcard-response');
+  if(mode==='mot'){
+    badge.textContent='📝 MOT → définition';
+    badge.className='fcard-badge badge-mot';
+    qlbl.textContent="C'est quoi ce mot ?";
+    question.textContent = c.m;
+    question.style.cssText='color:#111;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:18px';
+    albl.textContent='La définition :';
+    reponse.textContent = c.d;
+    reponse.style.fontSize='14px';
+    reponse.style.fontWeight='400';
+  } else {
+    badge.textContent='🔍 DÉFINITION → mot';
+    badge.className='fcard-badge badge-def';
+    qlbl.textContent='Quel est le mot ?';
+    question.textContent = c.d;
+    question.style.cssText='color:#111;font-size:14px;font-weight:400;line-height:1.6;margin-bottom:18px';
+    albl.textContent='Le mot :';
+    reponse.textContent = c.m;
+    reponse.style.fontSize='22px';
+    reponse.style.fontWeight='700';
+  }
+  // Bouton révéler
+  const btnRev = document.getElementById('btn-reveal');
+  btnRev.style.display='block';
+  btnRev.style.background = bl.c;
+  // Cacher la réponse
+  document.getElementById('fcard-answer').style.display='none';
+  revelee = false;
+}
+
+function reveler(){
+  document.getElementById('btn-reveal').style.display='none';
+  document.getElementById('fcard-answer').style.display='block';
+  revelee = true;
+}
+
+function repondre(ok){
+  if(!revelee) return;
+  const c = paquet[idxCarte];
+  const bonus = ok ? 10 + (serie>=2 ? Math.min(serie,5)*5 : 0) : 0;
+  const nouvelleSerie = ok ? serie+1 : 0;
+  if(ok){
+    pts+=bonus; meilSerie=Math.max(meilSerie,nouvelleSerie); nbBon++;
+    // Mémorisation : carte maîtrisée → retirée définitivement
+    connuesIds.add(c.id);
+    aRevoirIds.delete(c.id);
+    const nvl = getNiveau(pts).l;
+    if(nvl !== niveauActuel){ afficherNiveauSup(nvl); niveauActuel=nvl; }
+  } else {
+    // Mémorisation : carte à revoir → réintroduite toutes les 7 cartes
+    aRevoirIds.add(c.id);
+  }
+  serie = nouvelleSerie;
+  nbTotal++;
+  const fcard = document.getElementById('fcard');
+  if(ok){
+    fcard.classList.add('correct');
+    fcard.style.borderColor='#22c55e';
+    fcard.style.animation='pop .28s ease';
+    lancerConfettis();
+  } else {
+    fcard.classList.add('wrong');
+    fcard.style.borderColor='#ef4444';
+    fcard.style.animation='shake .35s ease';
+  }
+  sauvegarder();
+  mettreAJourEntete();
+  setTimeout(()=>{
+    if(ok){
+      // Retirer la carte connue du paquet courant
+      paquet.splice(idxCarte, 1);
+      // idxCarte pointe maintenant sur la suivante (pas d'incrément)
+    } else {
+      idxCarte++;
+    }
+
+    // ── Réinsertion d'une carte "à revoir" toutes les 7 cartes ──
+    cartesSinceInsert++;
+    if(cartesSinceInsert >= 7 && aRevoirIds.size > 0){
+      // Ne pas réinsérer une carte déjà présente dans les 3 prochaines
+      const prochaines = new Set(paquet.slice(idxCarte, idxCarte+3).map(x=>x.id));
+      const candidats = CARDS.filter(c=>aRevoirIds.has(c.id) && !connuesIds.has(c.id) && !prochaines.has(c.id));
+      if(candidats.length > 0){
+        const pick = candidats[Math.floor(Math.random()*candidats.length)];
+        paquet.splice(Math.min(idxCarte+2, paquet.length), 0, pick);
+        cartesSinceInsert = 0;
+      }
+    }
+
+    // ── Fin du paquet → reconstruction ──
+    if(idxCarte >= paquet.length || paquet.length === 0){
+      const toutesLesCartes = filtreBloc==="all" ? CARDS : CARDS.filter(c=>c.b===+filtreBloc);
+      const p = construirePaquet(toutesLesCartes);
+      if(p.length===0){ construireFiltreBloc(); afficherMessageToutConnues(); return; }
+      paquet=p; idxCarte=0; cartesSinceInsert=0;
+      construireFiltreBloc(); // mise à jour des compteurs dans les filtres
+    }
+    afficherCarte();
+  }, 1100);
+}
+
+function lancerConfettis(){
+  const fcard = document.getElementById('fcard');
+  CONF_EMOJIS.forEach((e,i)=>{
+    const p = document.createElement('span');
+    p.className = 'confetti-p';
+    p.textContent = e;
+    p.style.left = `${8+i*11}%`;
+    p.style.top = `${25+Math.random()*35}%`;
+    p.style.animationDelay = `${i*.05}s`;
+    fcard.appendChild(p);
+    setTimeout(()=>p.remove(), 1500);
+  });
+}
+
+function afficherNiveauSup(label){
+  const b = document.getElementById('lvl-up-banner');
+  b.textContent = `🎉 Niveau supérieur ! ${label}`;
+  b.style.display='block';
+  setTimeout(()=>b.style.display='none', 2500);
+}
+
+function mettreAJourEntete(){
+  const nv = getNiveau(pts);
+  const suivant = getProchainniveau(pts);
+  const prog = suivant ? Math.min(100,((pts-nv.min)/(suivant.min-nv.min))*100) : 100;
+  document.getElementById('sc-pts').textContent = pts;
+  const serieEl = document.getElementById('sc-serie');
+  serieEl.textContent = serie>0 ? `🔥${serie}` : '0';
+  serieEl.style.color = serie>=3?'#dc2626':serie>=2?'#ea580c':'#f3f4f6';
+  document.getElementById('sc-acc').textContent = nbTotal ? Math.round(nbBon/nbTotal*100)+'%' : '—';
+  const lvlEl = document.getElementById('sc-lvl');
+  lvlEl.textContent = nv.l; lvlEl.style.background=nv.bg; lvlEl.style.color=nv.c;
+  document.getElementById('sc-lvl-fill').style.width = prog+'%';
+  document.getElementById('sc-lvl-next').textContent = suivant ? `→ ${suivant.min} pts` : 'MAX !';
+  document.getElementById('sc-player').textContent = pseudo;
+  document.getElementById('game-mode-label').textContent = mode==='mot' ? '📝 Mot → Définition' : '🔍 Définition → Mot';
+  document.getElementById('st-bon').textContent = nbBon;
+  document.getElementById('st-mauvais').textContent = nbTotal-nbBon;
+  document.getElementById('st-best').textContent = meilSerie;
+  // ── Stats mémorisation ──
+  const total = CARDS.length;
+  const nbConnues = connuesIds.size;
+  document.getElementById('sc-maitrise-fill').style.width = (nbConnues/total*100)+'%';
+  document.getElementById('sc-maitrise-lbl').textContent = `${nbConnues} / ${total}`;
+  document.getElementById('st-connues').textContent = nbConnues;
+  document.getElementById('st-arevoir').textContent = aRevoirIds.size;
+  document.getElementById('st-restantes').textContent = total - nbConnues;
+  // Notif série
+  const sn = document.getElementById('streak-notif');
+  if(serie>=2){
+    sn.style.display='block';
+    sn.textContent = `🔥 ${serie} bonnes d'affilée ! Bonus actif !`;
+    sn.style.background = serie>=5?'#7c3aed':serie>=3?'#dc2626':'#ea580c';
+  } else { sn.style.display='none'; }
+  // Bouton Oui avec pts
+  document.getElementById('btn-oui').textContent = serie>=2 ? `✅ Oui ! (+${10+Math.min(serie,5)*5} pts)` : '✅ Oui !';
+}
+
+function showOnglet(nom){
+  ['jeu','lb','glossaire'].forEach(o=>{
+    document.getElementById('onglet-'+o).style.display='none';
+    document.getElementById('ot-'+o).classList.remove('on');
+  });
+  document.getElementById('onglet-'+nom).style.display='block';
+  document.getElementById('ot-'+nom).classList.add('on');
+  if(nom==='lb') afficherClassement();
+}
+
+function afficherClassement(){
+  const sorted = Object.entries(tousLesScores()).sort((a,b)=>b[1].pts-a[1].pts);
+  const el = document.getElementById('lb-contenu');
+  if(!sorted.length){el.innerHTML='<p style="color:#6b7280;text-align:center;padding:30px">Pas encore de scores.</p>';return;}
+  el.innerHTML = sorted.map(([n,s],i)=>`
+    <div class="lb-row ${n===pseudo?'me':''}">
+      <span style="font-size:20px;width:28px;text-align:center">${MEDAILLES[i]||'#'+(i+1)}</span>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700;color:#f3f4f6">${n}${n===pseudo?' <span style="font-size:11px;color:#86efac">(toi)</span>':''}</div>
+        <div style="font-size:11px;color:#6b7280;margin-top:2px">${getNiveau(s.pts).l} · ${s.total||0} cartes · ${s.total?Math.round((s.good||0)/s.total*100):0}% réussite</div>
+      </div>
+      <span style="font-size:16px;font-weight:700;color:#86efac">${s.pts}<span style="font-size:11px;color:#6b7280"> pts</span></span>
+    </div>`).join('');
+}
+
+function construireGlossaire(){
+  document.getElementById('onglet-glossaire').innerHTML = Object.entries(BLOCS).map(([n,b])=>`
+    <div class="gloss-section">
+      <div class="gloss-header" style="background:${b.bg};color:${b.c}">${b.e} ${b.l} — ${b.t}</div>
+      ${CARDS.filter(c=>c.b===+n).map(c=>`
+        <div class="gloss-row">
+          <div style="font-weight:700;font-size:13px;color:${b.c}">${c.m}</div>
+          <div style="font-size:13px;color:#9ca3af;line-height:1.55">${c.d}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
